@@ -5,16 +5,17 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/seungwoo-dale-lee/">LinkedIn</a> &nbsp;&nbsp;
   <a href="mailto:lifrary2050@gmail.com">Email</a> &nbsp;&nbsp;
-  <a href="https://github.com/lifrary/agent-tree">agent-tree</a>
+  <a href="https://github.com/lifrary/agent-tree">agent-tree</a> &nbsp;&nbsp;
+  <a href="#open-source-contributions">Open source contributions</a>
 </p>
 
 ## Hi, I'm Seungwoo (Dale) Lee
 
-I'm an AI engineer and **co-founder at SECA**, an AI startup spun out of LG Electronics, based in Seoul.
+I'm an AI engineer and **co-founder of SECA**, a Seoul-based startup spun out of LG Electronics. At SECA, I build AI products for people working with complex hardware data. I design the data pipelines, integrate models, and evaluate how well they work in practice.
 
-I design end-to-end AI pipelines and turn them into products people can use: data processing, models, tools and evaluation, connected into one system. I use AI throughout development to build, test and refine that work. At SECA, I apply this approach to complex hardware data.
+When a coding agent stops halfway through a task, I want to know what changed, where the tokens went, and where to pick up the work. That's why I built [agent-tree](https://github.com/lifrary/agent-tree).
 
-Before SECA I worked at **LG Electronics AI LAB** and **NAVER**, and did research at **Seoul National University**.
+Before SECA, I worked at **LG Electronics AI LAB** and **NAVER** and did research at **Seoul National University**. I'm also interested in quantitative research and systematic experimentation.
 
 ## Selected work
 
@@ -24,9 +25,9 @@ Before SECA I worked at **LG Electronics AI LAB** and **NAVER**, and did researc
 [![GitHub stars](https://img.shields.io/github/stars/lifrary/agent-tree?style=flat&logo=github&label=stars)](https://github.com/lifrary/agent-tree/stargazers)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/lifrary/agent-tree/blob/main/LICENSE)
 
-**Navigate Claude Code and Codex sessions as numbered trees, and pick up from any point.**
+**Search Claude Code and Codex sessions, compare steps, and resume from the point you choose.**
 
-A long agent session is hard to look back on. agent-tree reads the session logs that Claude Code and Codex CLI already keep and turns each one into a numbered outline: every prompt you typed, with the reads, edits and commands it triggered nested underneath. Pick any step and you get a ready-to-paste prompt that **continues** from there in a fresh session, or **forks** to try another way.
+agent-tree turns local session logs into a numbered tree. Each prompt expands into the files the agent read, the edits it made, and the commands it ran. Pick a step to generate a prompt that continues the work in a fresh session or tries a different approach.
 
 <p align="center">
   <a href="https://github.com/lifrary/agent-tree">
@@ -34,122 +35,45 @@ A long agent session is hard to look back on. agent-tree reads the session logs 
   </a>
 </p>
 
-- **In the terminal:** an interactive tree, plus `--list`, `--diff` and `--json` output for scripts.
-- **Inside Claude Code:** a plugin with six MCP tools, so Claude can list, browse and resume sessions for you.
-- **Local and redacted:** it reads the logs already on your machine and strips API keys, tokens and card numbers before anything is shown, copied or exported.
-
 ```bash
 npm install -g @seungwoolee/agent-tree
+agent-tree --search redis     # Find past sessions that mention Redis
+agent-tree --list --usage     # See token usage by step in the latest session
+agent-tree --diff 7 12        # Compare two steps in that session
 ```
 
-[Repository](https://github.com/lifrary/agent-tree) &nbsp;·&nbsp; [npm package](https://www.npmjs.com/package/@seungwoolee/agent-tree) &nbsp;·&nbsp; [Latest release](https://github.com/lifrary/agent-tree/releases/latest)
-
-If it saves you a long scroll through a session log, a star on the repo helps other people find it.
+You can also [use it inside Claude Code](https://github.com/lifrary/agent-tree#use-it-inside-claude-code) through the MCP plugin. [Release notes](https://github.com/lifrary/agent-tree/releases/latest) | [Issues and ideas](https://github.com/lifrary/agent-tree/issues)
 
 ## Open source contributions
 
-I fix the reliability bugs I hit in the AI developer tools I use every day: orphaned processes, crashes, silent failures and lost data. 36 of my changes have been merged into 14 projects with <b>more than 200,000 stars</b> combined.
+I've contributed **41 changes to 14 projects** with over **240,000 GitHub stars** combined. Most of my fixes start with a problem I hit myself: a process that won't exit, a session that loses its history, or a command that reports success when a write failed.
 
-<table>
-<tr>
-<th width="120">Stars</th>
-<th width="180" align="left">Project</th>
-<th width="70">PRs</th>
-<th width="476" align="left">Contribution</th>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/code-yeongyu/oh-my-openagent"><img src="https://img.shields.io/github/stars/code-yeongyu/oh-my-openagent?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="oh-my-openagent stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/code-yeongyu/oh-my-openagent"><b>oh-my-openagent</b></a><br><sub>code-yeongyu</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/code-yeongyu/oh-my-openagent/pull/7525">#7525</a></sub></td>
-<td width="476" valign="middle">Stopped abandoned stdio MCP servers from running forever: the idle timeout never closed stdin, so they could not exit. Reported the bug and wrote the fix.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/Yeachan-Heo/oh-my-claudecode"><img src="https://img.shields.io/github/stars/Yeachan-Heo/oh-my-claudecode?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="oh-my-claudecode stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/Yeachan-Heo/oh-my-claudecode"><b>oh-my-claudecode</b></a><br><sub>Yeachan-Heo</sub></td>
-<td width="70" align="center" valign="middle"><b>9</b><br><sub><a href="https://github.com/Yeachan-Heo/oh-my-claudecode/pull/1843">#1843</a><br><a href="https://github.com/Yeachan-Heo/oh-my-claudecode/pull/1480">#1480</a><br><a href="https://github.com/Yeachan-Heo/oh-my-claudecode/pull/1482">#1482</a></sub></td>
-<td width="476" valign="middle">Unified 8 divergent process-liveness checks, 5 of which mistook live processes for dead ones on <code>EPERM</code>, and wired stop-hook safeguards into the scripts that actually run instead of code that was never invoked.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/Yeachan-Heo/oh-my-codex"><img src="https://img.shields.io/github/stars/Yeachan-Heo/oh-my-codex?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="oh-my-codex stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/Yeachan-Heo/oh-my-codex"><b>oh-my-codex</b></a><br><sub>Yeachan-Heo</sub></td>
-<td width="70" align="center" valign="middle"><b>6</b><br><sub><a href="https://github.com/Yeachan-Heo/oh-my-codex/pull/1605">#1605</a><br><a href="https://github.com/Yeachan-Heo/oh-my-codex/pull/1918">#1918</a><br><a href="https://github.com/Yeachan-Heo/oh-my-codex/pull/1303">#1303</a></sub></td>
-<td width="476" valign="middle">Prevented orphaned <code>codex</code> processes when tmux kills a session, kept the HUD and dispatch loop alive through partial writes, and made failed state writes fail loudly instead of reporting success. Also reported three high-severity dependency vulnerabilities, since patched.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/manaflow-ai/cmux"><img src="https://img.shields.io/github/stars/manaflow-ai/cmux?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="cmux stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/manaflow-ai/cmux"><b>cmux</b></a><br><sub>manaflow-ai</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/manaflow-ai/cmux/pull/1834">#1834</a></sub></td>
-<td width="476" valign="middle">Removed force-unwraps from file-write paths, switching to UTF-8 conversions that cannot fail.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/andrewyng/openworker"><img src="https://img.shields.io/github/stars/andrewyng/openworker?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="openworker stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/andrewyng/openworker"><b>openworker</b></a><br><sub>andrewyng</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/andrewyng/openworker/pull/70">#70</a></sub></td>
-<td width="476" valign="middle">Made conversation-log rewrites atomic, closing a window where a crash during context compaction could wipe the history.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/lidge-jun/opencodex"><img src="https://img.shields.io/github/stars/lidge-jun/opencodex?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="opencodex stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/lidge-jun/opencodex"><b>opencodex</b></a><br><sub>lidge-jun</sub></td>
-<td width="70" align="center" valign="middle"><b>2</b><br><sub><a href="https://github.com/lidge-jun/opencodex/pull/3097">#3097</a><br><a href="https://github.com/lidge-jun/opencodex/pull/3137">#3137</a></sub></td>
-<td width="476" valign="middle">Capped the response spill directory, which was unbounded and could fill a disk within an hour, and fixed tests that failed whenever pid 4242 happened to be in use.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/pymupdf/PyMuPDF"><img src="https://img.shields.io/github/stars/pymupdf/PyMuPDF?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="PyMuPDF stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/pymupdf/PyMuPDF"><b>PyMuPDF</b></a><br><sub>pymupdf</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/pymupdf/PyMuPDF/pull/5139">#5139</a></sub></td>
-<td width="476" valign="middle">Turned a hard segfault in the C++ bindings into a reported error: an exception in a <code>get_cdrawings()</code> callback used to crash the process, and extraction now carries on.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/Q00/ouroboros"><img src="https://img.shields.io/github/stars/Q00/ouroboros?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="ouroboros stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/Q00/ouroboros"><b>ouroboros</b></a><br><sub>Q00</sub></td>
-<td width="70" align="center" valign="middle"><b>3</b><br><sub><a href="https://github.com/Q00/ouroboros/pull/1152">#1152</a><br><a href="https://github.com/Q00/ouroboros/pull/325">#325</a><br><a href="https://github.com/Q00/ouroboros/pull/154">#154</a></sub></td>
-<td width="476" valign="middle">Stopped the welcome suggestion from reappearing in every session for already-configured users, fixed a crash on <code>null</code> MCP parameters, and narrowed 30 bare <code>except Exception</code> clauses that could hide real bugs.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/Yeachan-Heo/gajae-code"><img src="https://img.shields.io/github/stars/Yeachan-Heo/gajae-code?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="gajae-code stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/Yeachan-Heo/gajae-code"><b>gajae-code</b></a><br><sub>Yeachan-Heo</sub></td>
-<td width="70" align="center" valign="middle"><b>6</b><br><sub><a href="https://github.com/Yeachan-Heo/gajae-code/pull/5422">#5422</a><br><a href="https://github.com/Yeachan-Heo/gajae-code/pull/6260">#6260</a><br><a href="https://github.com/Yeachan-Heo/gajae-code/pull/6333">#6333</a></sub></td>
-<td width="476" valign="middle">Made quota failover mark the account that actually ran out, recovered OAuth tokens rejected before expiry that left quota readings stale, and stopped queued requests from receiving another run's answer. Also reported a rate limit hidden behind a generic stream timeout, since fixed.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/first-fluke/oh-my-agent"><img src="https://img.shields.io/github/stars/first-fluke/oh-my-agent?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="oh-my-agent stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/first-fluke/oh-my-agent"><b>oh-my-agent</b></a><br><sub>first-fluke</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/first-fluke/oh-my-agent/pull/265">#265</a></sub></td>
-<td width="476" valign="middle">Fixed an SQL-injection check that had never actually run: broken shell quoting made it pass every input, including real injection patterns.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/dragon1086/prism-insight"><img src="https://img.shields.io/github/stars/dragon1086/prism-insight?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="prism-insight stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/dragon1086/prism-insight"><b>prism-insight</b></a><br><sub>dragon1086</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/dragon1086/prism-insight/pull/227">#227</a></sub></td>
-<td width="476" valign="middle">Fixed a module-cache collision that crashed the US stock analysis pipeline with import errors.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/charlietlamb/openlogs"><img src="https://img.shields.io/github/stars/charlietlamb/openlogs?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="openlogs stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/charlietlamb/openlogs"><b>openlogs</b></a><br><sub>charlietlamb</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/charlietlamb/openlogs/pull/3">#3</a></sub></td>
-<td width="476" valign="middle">Added a pre-publish gate, so a failing test suite can no longer ship a broken package to npm.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/seojoonkim/memkraft"><img src="https://img.shields.io/github/stars/seojoonkim/memkraft?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="memkraft stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/seojoonkim/memkraft"><b>memkraft</b></a><br><sub>seojoonkim</sub></td>
-<td width="70" align="center" valign="middle"><b>2</b><br><sub><a href="https://github.com/seojoonkim/memkraft/pull/3">#3</a><br><a href="https://github.com/seojoonkim/memkraft/pull/2">#2</a></sub></td>
-<td width="476" valign="middle">Fixed <code>recall</code> reporting every stored entity as missing, so agents see their stored memories again, and made <code>track()</code> return the path it creates.</td>
-</tr>
-<tr>
-<td width="120" align="center" valign="middle"><a href="https://github.com/subinium/agf"><img src="https://img.shields.io/github/stars/subinium/agf?style=for-the-badge&logo=github&logoColor=white&label=&labelColor=24292f&color=e3b341" alt="agf stars"></a></td>
-<td width="180" nowrap valign="middle"><a href="https://github.com/subinium/agf"><b>agf</b></a><br><sub>subinium</sub></td>
-<td width="70" align="center" valign="middle"><b>1</b><br><sub><a href="https://github.com/subinium/agf/pull/1">#1</a></sub></td>
-<td width="476" valign="middle">Removed duplicated path helpers from the delete command, so it resolves the Claude and Codex directories through the shared config code.</td>
-</tr>
-</table>
+| Project | Changes | Selected fixes |
+| :--- | ---: | :--- |
+| [**oh-my-openagent**](https://github.com/code-yeongyu/oh-my-openagent)<br>![oh-my-openagent stars](https://img.shields.io/github/stars/code-yeongyu/oh-my-openagent?style=flat&logo=github&color=e3b341) | 1 | Closed stdin on idle timeout so abandoned MCP servers can exit. [#6548](https://github.com/code-yeongyu/oh-my-openagent/pull/6548) |
+| [**oh-my-claudecode**](https://github.com/Yeachan-Heo/oh-my-claudecode)<br>![oh-my-claudecode stars](https://img.shields.io/github/stars/Yeachan-Heo/oh-my-claudecode?style=flat&logo=github&color=e3b341) | 9 | Unified eight process checks so a permission error no longer makes a running process look dead. Removed a five-second delay on CLI exit. [#1843](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/1843) [#2774](https://github.com/Yeachan-Heo/oh-my-claudecode/pull/2774) |
+| [**oh-my-codex**](https://github.com/Yeachan-Heo/oh-my-codex)<br>![oh-my-codex stars](https://img.shields.io/github/stars/Yeachan-Heo/oh-my-codex?style=flat&logo=github&color=e3b341) | 6 | Stopped orphaned Codex processes after tmux exits, kept the dispatch loop alive through partial writes, and surfaced failed state saves. [#1605](https://github.com/Yeachan-Heo/oh-my-codex/pull/1605) [#1918](https://github.com/Yeachan-Heo/oh-my-codex/pull/1918) [#1295](https://github.com/Yeachan-Heo/oh-my-codex/pull/1295) |
+| [**cmux**](https://github.com/manaflow-ai/cmux)<br>![cmux stars](https://img.shields.io/github/stars/manaflow-ai/cmux?style=flat&logo=github&color=e3b341) | 1 | Replaced force unwraps in file writes with nonoptional UTF-8 conversions. [#1834](https://github.com/manaflow-ai/cmux/pull/1834) |
+| [**openworker**](https://github.com/andrewyng/openworker)<br>![openworker stars](https://img.shields.io/github/stars/andrewyng/openworker?style=flat&logo=github&color=e3b341) | 1 | Made conversation log rewrites atomic so a crash during compaction can't erase the history. [#70](https://github.com/andrewyng/openworker/pull/70) |
+| [**opencodex**](https://github.com/lidge-jun/opencodex)<br>![opencodex stars](https://img.shields.io/github/stars/lidge-jun/opencodex?style=flat&logo=github&color=e3b341) | 2 | Capped disk usage for stored responses and fixed tests that assumed a particular process ID was free. [#3032](https://github.com/lidge-jun/opencodex/pull/3032) [#3042](https://github.com/lidge-jun/opencodex/pull/3042) |
+| [**PyMuPDF**](https://github.com/pymupdf/PyMuPDF)<br>![PyMuPDF stars](https://img.shields.io/github/stars/pymupdf/PyMuPDF?style=flat&logo=github&color=e3b341) | 1 | Fixed a segfault in the C++ bindings. When a `get_cdrawings()` callback raises an exception, extraction can continue. [#5139](https://github.com/pymupdf/PyMuPDF/pull/5139) |
+| [**ouroboros**](https://github.com/Q00/ouroboros)<br>![ouroboros stars](https://img.shields.io/github/stars/Q00/ouroboros?style=flat&logo=github&color=e3b341) | 3 | Stopped repeated welcome prompts for returning users and fixed a crash when optional MCP parameters were null. [#1152](https://github.com/Q00/ouroboros/pull/1152) [#325](https://github.com/Q00/ouroboros/pull/325) |
+| [**gajae-code**](https://github.com/Yeachan-Heo/gajae-code)<br>![gajae-code stars](https://img.shields.io/github/stars/Yeachan-Heo/gajae-code?style=flat&logo=github&color=e3b341) | 11 | Made automatic context compaction retry with another account when one hits its limit. Kept reminders from restarting paused goals and rejected SDK prompts out of terminal history. [#6691](https://github.com/Yeachan-Heo/gajae-code/pull/6691) [#7591](https://github.com/Yeachan-Heo/gajae-code/pull/7591) [#8415](https://github.com/Yeachan-Heo/gajae-code/pull/8415) |
+| [**oh-my-agent**](https://github.com/first-fluke/oh-my-agent)<br>![oh-my-agent stars](https://img.shields.io/github/stars/first-fluke/oh-my-agent?style=flat&logo=github&color=e3b341) | 1 | Fixed a shell quoting error that prevented the SQL injection check from running. [#265](https://github.com/first-fluke/oh-my-agent/pull/265) |
+| [**prism-insight**](https://github.com/dragon1086/prism-insight)<br>![prism-insight stars](https://img.shields.io/github/stars/dragon1086/prism-insight?style=flat&logo=github&color=e3b341) | 1 | Resolved a Python module name collision that crashed the US stock analysis pipeline. [#227](https://github.com/dragon1086/prism-insight/pull/227) |
+| [**openlogs**](https://github.com/charlietlamb/openlogs)<br>![openlogs stars](https://img.shields.io/github/stars/charlietlamb/openlogs?style=flat&logo=github&color=e3b341) | 1 | Added a test gate before npm publishing so a failing suite blocks the release. [#3](https://github.com/charlietlamb/openlogs/pull/3) |
+| [**memkraft**](https://github.com/seojoonkim/memkraft)<br>![memkraft stars](https://img.shields.io/github/stars/seojoonkim/memkraft?style=flat&logo=github&color=e3b341) | 2 | Fixed `recall` reporting stored memories as missing and made `track()` return the path it creates. [#3](https://github.com/seojoonkim/memkraft/pull/3) [#2](https://github.com/seojoonkim/memkraft/pull/2) |
+| [**agf**](https://github.com/subinium/agf)<br>![agf stars](https://img.shields.io/github/stars/subinium/agf?style=flat&logo=github&color=e3b341) | 1 | Made the delete command use the same directory settings as the rest of the CLI. [#1](https://github.com/subinium/agf/pull/1) |
 
-## What I work on
+<details>
+<summary>How I counted these contributions</summary>
 
-- **AI product engineering:** pipeline design, model integration, evaluation and workflow automation.
-- **AI for hardware data:** applying end-to-end AI pipelines to complex hardware data at SECA.
-- **Developer tools for AI-assisted work:** practical tools, like agent-tree, that make agent sessions easier to review and resume.
-- **Quantitative research:** applying AI to data-driven research and systematic experimentation.
+As of December 2026, maintainers of the projects above have merged 35 of my pull requests directly. They integrated six more changes through other PRs or by hand:
 
-## Get in touch
+- **oh-my-openagent:** [#6548](https://github.com/code-yeongyu/oh-my-openagent/pull/6548) was included in [#7525](https://github.com/code-yeongyu/oh-my-openagent/pull/7525).
+- **oh-my-codex:** [#1295](https://github.com/Yeachan-Heo/oh-my-codex/pull/1295) landed in [#1303](https://github.com/Yeachan-Heo/oh-my-codex/pull/1303).
+- **opencodex:** [#3032](https://github.com/lidge-jun/opencodex/pull/3032) and [#3042](https://github.com/lidge-jun/opencodex/pull/3042) landed in [#3097](https://github.com/lidge-jun/opencodex/pull/3097) and [#3137](https://github.com/lidge-jun/opencodex/pull/3137), respectively.
+- **gajae-code:** I counted [#6196](https://github.com/Yeachan-Heo/gajae-code/pull/6196) once, even though it landed in two commits: [`dbe46ae`](https://github.com/Yeachan-Heo/gajae-code/commit/dbe46ae3642de6d806cdb411e9f3b48891835f8d) and [`8aa5049`](https://github.com/Yeachan-Heo/gajae-code/commit/8aa50493b767830d8490b7dd3f3e9c9750bd6495).
+- **agf:** The maintainer merged [#1](https://github.com/subinium/agf/pull/1) manually for v0.2.1.
 
-You can reach me on [LinkedIn](https://www.linkedin.com/in/seungwoo-dale-lee/) or by [email](mailto:lifrary2050@gmail.com). For agent-tree bugs and ideas, [open an issue](https://github.com/lifrary/agent-tree/issues).
+</details>
